@@ -1,27 +1,458 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="theme-color" content="#121212"><title>Rastros do trio</title><meta name="description" content="Lucas, segue o caminho."><link rel="icon" href="selo.svg"><link rel="preload" as="image" href="midia/vigilia.webp"><link rel="stylesheet" href="style.css?v=4"><script defer src="app.js?v=4"></script></head>
-<body><a class="skip" href="#sala">Ir para a primeira lembrança</a>
-<header id="mast"><div class="rail"><a href="#inicio" class="brand" aria-label="Rastros do trio, início"><span class="claws" aria-hidden="true"><i></i><i></i><i></i></span>Rastros<span class="brand-light">do trio</span></a><span class="recipient">PARA LUCAS AVANCE</span><button id="sound" class="sound" aria-pressed="false" aria-label="Ativar som"><span class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span id="soundtext">Som desligado</span></button></div><div id="readline" aria-hidden="true"></div></header>
-<main>
-<section id="inicio" class="prologue" data-act="Prólogo">
-<div class="screen"><div class="under-photo"></div><div class="under-title">O primeiro ano.</div>
-<div class="shard top"></div><div class="shard bottom"></div>
-<div class="greeting rail"><div class="lead-block"><p class="label rose"><i></i> VAGABOND <b>/</b> PRÓLOGO</p><h1>Antes<br><em>do trio.</em></h1><p class="hook">Lucas, lembra de quando a gente ainda nem sabia o nome de quem sentava do lado?</p></div></div>
-<span class="japanese" lang="ja" aria-hidden="true">三人の道</span><div class="petals" aria-hidden="true"></div>
-<div class="walker" aria-hidden="true"><div></div></div><div class="scar" aria-hidden="true"></div>
-<div class="hero-bottom rail"><a href="#sala" class="scroll"><span class="mouse"><i></i></span> Role para começar</a><span class="hero-index"><b>01</b> / 06</span></div>
-</div></section>
-<section id="sala" class="school section" data-act="Primeiro ano"><div class="rail school-layout">
-<div class="school-copy"><p class="label"><i></i> MEMÓRIA 01 <b>/</b> CEEP</p><h2>O cara que<br>falava com <em>todo mundo.</em></h2><p>A sala inteira tava naquela de se conhecer. Você já puxava papo com geral, Lucas. Foi aí que a gente virou amigo.</p><button class="text-button" data-album="sala">Ver fotos da sala <span>↗</span></button></div>
-<div class="panels" aria-label="Fotos da sala de aula"><button class="frame p1" data-album="sala" data-item="0" aria-label="Ampliar a foto da turma na sala"><img loading="lazy" src="midia/sala-turma.webp" alt="Turma reunida entre as carteiras do CEEP"></button><button class="frame p2" data-album="sala" data-item="1" aria-label="Ampliar a foto da rodinha"><img loading="lazy" src="midia/sala-carteira.webp" alt="A rodinha em volta do celular"></button><button class="frame p3" data-album="sala" data-item="2" aria-label="Ampliar a foto dos amigos"><img loading="lazy" src="midia/sala-amigos.webp" alt="Os amigos em volta das carteiras"></button></div>
-</div></section>
-<section id="arquivo" class="case section" data-act="O arquivo"><div class="case-art"></div><div class="rail case-body"><p class="label"><i></i> ORDEM PARANORMAL <b>/</b> RPG DO CELLBIT</p><h2>O arquivo<br><em>do Lucas.</em></h2><p>Cellbit, RPG, anime… Só você pra ligar uma coisa na outra. A gente zoa teus gostos estranhos, mas é justamente isso que deixa a resenha com a tua cara.</p><div class="evidence"><button data-album="cinema"><span class="e-id">01</span><span>O trio no cinema</span><small>2 FOTOS</small><b>↗</b></button><button data-album="videos"><span class="e-id">02</span><span>Achados da câmera</span><small>2 VÍDEOS</small><b>▷</b></button></div><p class="case-note">A piada pesava, alguém te xingava e você ria junto. No outro dia, todo mundo amigo de novo.</p><aside class="die-desk" aria-label="Dado de memórias">
-<button id="roll" class="roll" type="button"><span class="die-face" aria-hidden="true"><svg viewBox="0 0 72 72"><path d="M36 3 65 19 68 49 36 69 5 50 7 20Z M36 3 20 24 7 20 M36 3l16 21 13-5 M20 24h32l-16 28z M5 50l15-26 16 45 16-45 16 25 M5 50l31 2 32-3"/></svg><b id="die-number">?</b></span><span><small>TESTE DE INVESTIGAÇÃO</small><strong>Rolar o D20</strong></span></button>
-<div role="status" id="roll-status">O dado escolhe uma lembrança.</div><button id="find" class="found" type="button" hidden><img alt="" id="find-thumb"><span id="find-label"></span><b aria-hidden="true">↗</b></button>
-</aside></div></section>
-<section id="foz" class="foz section" data-act="Cataratas"><div class="foz-land"></div><div class="foz-wash"></div><div class="petals" aria-hidden="true"></div><div class="rail foz-body"><div class="foz-card"><p class="label"><i></i> FOZ DO IGUAÇU <b>/</b> PARANÁ</p><h2>Nós três<br><em>em Foz.</em></h2><p>O barulho das Cataratas, as camisetas iguais e a gente tentando caber na foto.</p><button class="text-button" data-album="foz">Abrir o álbum de Foz <span>↗</span></button></div></div></section>
-<section id="gus" class="arena section" data-act="Gus"><div class="arena-rays"></div><div class="rail arena-body"><div class="arena-text"><p class="label"><i></i> BRAWL STARS <b>/</b> GUS</p><h2>TOP 1<br><em>GLOBAL.</em></h2><p>De todo mundo que jogava de Gus, o primeiro do ranking era você, Lucas. Como é que a gente ia deixar essa passar?</p><div class="game"><span id="score" role="status">Estoure os três balões do trio.</span><div id="targets" aria-label="Balões do Gus"><button aria-label="Estourar primeiro balão">✦</button><button aria-label="Estourar segundo balão">✦</button><button aria-label="Estourar terceiro balão">✦</button></div><button id="replay" hidden>Jogar de novo</button></div></div><figure class="gus-card"><img loading="lazy" src="midia/gus.webp" alt="Gus segurando seu balão amarelo"><figcaption>GUS <span>★</span></figcaption></figure></div></section>
-<section id="fim" class="ending section" data-act="Epílogo"><div class="petals" aria-hidden="true"></div><div class="rail ending-body"><figure class="print"><img loading="lazy" src="midia/cataratas-abraco.webp" alt="Ícaro, Miguel e Lucas abraçados nas Cataratas"><figcaption>Foz do Iguaçu · nosso trio</figcaption></figure><div class="letter"><p class="label"><i></i> DE ÍCARO E MIGUEL</p><h2>Feliz aniversário,<br><em>Lucas!</em></h2><p>Achou que a gente tinha esquecido dos teus <strong>17 anos</strong>, mano? A gente juntou essas fotos porque gosta demais de você.</p><p>A gente sempre vai te desejar o melhor. Ainda vamos ser três grandes empresários, viajar o mundo e gastar uma grana juntos. Em cada país, outra foto com essa mesma pose. Fechado?</p><p class="signature">Ícaro e Miguel</p><a class="text-button" href="#inicio">Voltar ao começo <span>↑</span></a></div></div></section>
-</main>
-<dialog id="album" aria-labelledby="album-title"><div class="modal-head"><div><small id="album-count"></small><h3 id="album-title"></h3></div><button id="close" aria-label="Fechar álbum">×</button></div><div id="media"></div><div class="modal-foot"><p id="legend" aria-live="polite"></p><button id="prev" aria-label="Mídia anterior">‹</button><button id="next" aria-label="Próxima mídia">›</button></div></dialog>
-</body></html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#121212">
+  <title>Rastros do trio · Feliz 17 anos, Lucas!</title>
+  <meta name="description" content="Lucas, segue o caminho. De Ícaro e Miguel pelos teus 17 anos.">
+  <link rel="icon" href="selo.svg">
+  <link rel="preload" as="image" href="midia/vagabond-espada.jpg">
+  <link rel="preload" as="image" href="midia/caminho.webp">
+  <link rel="stylesheet" href="style.css?v=10">
+  <script defer src="app.js?v=10"></script>
+</head>
+<body data-theme="vagabond">
+  <a class="skip" href="#sala">Ir para a primeira lembrança</a>
+
+  <header id="mast">
+    <div class="rail">
+      <a href="#inicio" class="brand" aria-label="Rastros do trio, início">
+        <span class="claws" aria-hidden="true"><i></i><i></i><i></i></span>
+        Rastros<span class="brand-light">do trio</span>
+      </a>
+      <span class="recipient" id="chapter-mark">01 / 07 · VAGABOND</span>
+      <button id="sound" class="sound" aria-pressed="false" aria-label="Ativar som">
+        <span class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
+        <span id="soundtext">Som desligado</span>
+      </button>
+    </div>
+    <div id="readline" aria-hidden="true"></div>
+  </header>
+
+  <nav class="chapter-rail" aria-label="Navegação por capítulos">
+    <a href="#inicio" data-target="inicio" aria-label="Capítulo 1: Vagabond"><span>Vagabond</span></a>
+    <a href="#sala" data-target="sala" aria-label="Capítulo 2: CEEP e Sala"><span>CEEP+</span></a>
+    <a href="#zoeira" data-target="zoeira" aria-label="Capítulo 3: Dossiê da Zoeira"><span>Zoeira</span></a>
+    <a href="#arquivo" data-target="arquivo" aria-label="Capítulo 4: Ordem Paranormal"><span>Ordem</span></a>
+    <a href="#foz" data-target="foz" aria-label="Capítulo 5: Foz do Iguaçu"><span>Foz</span></a>
+    <a href="#gus" data-target="gus" aria-label="Capítulo 6: Brawl Stars Gus"><span>Gus #1</span></a>
+    <a href="#fim" data-target="fim" aria-label="Capítulo 7: Feliz 17 Anos"><span>17 Anos</span></a>
+  </nav>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- 01 · VAGABOND (MANGÁ REAL + CORTE DE KATANA NO SCROLL) -->
+    <section id="inicio" class="prologue" data-act="Vagabond" data-theme="vagabond">
+      <div class="screen">
+        <div class="under-photo"></div>
+        <div class="under-vignette"></div>
+        <div class="under-title">
+          <small>CAPÍTULO DOS 17 ANOS</small>
+          O caminho<br><em>do trio.</em>
+        </div>
+
+        <div class="shard top"></div>
+        <div class="shard bottom"></div>
+
+        <div class="greeting rail">
+          <div class="lead-block">
+            <p class="label rose"><i></i> VAGABOND <b>/</b> PRÓLOGO · 17 ANOS</p>
+            <h1>Antes<br><em>do trio.</em></h1>
+            <p class="hook">Lucas, hoje o caminho chega nos 17. Lembra de quando a gente nem sabia o nome de quem sentava do lado?</p>
+          </div>
+        </div>
+
+        <span class="japanese" lang="ja" aria-hidden="true">三人の道・十七歳</span>
+        <div class="petals" aria-hidden="true"></div>
+        <div class="walker" aria-hidden="true"><div></div></div>
+        <div class="scar" aria-hidden="true"></div>
+
+        <div class="hero-bottom rail">
+          <a href="#trilha-manga" class="scroll"><span class="mouse"><i></i></span> Role para cortar a página</a>
+          <span class="hero-index"><b>01</b> / 07</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERLÚDIO DE PAINÉIS REAIS DO MANGÁ VAGABOND -->
+    <section id="trilha-manga" class="manga-strip section" data-act="Vagabond" data-theme="vagabond">
+      <div class="rail manga-head">
+        <p class="label rose"><i></i> CAMINHO DO SAMURAI <b>/</b> TAKEHIKO INOUE</p>
+        <p class="manga-quote">“Forte de verdade não é quem caminha sozinho — é quem escolhe com quem dividir a estrada.”</p>
+      </div>
+      <div class="manga-grid rail" aria-label="Painéis de Vagabond">
+        <figure class="m-panel m1">
+          <img loading="lazy" src="midia/vagabond-olhar.jpg" alt="Close-up de Musashi Miyamoto em Vagabond">
+          <figcaption>FOCO</figcaption>
+        </figure>
+        <figure class="m-panel m2">
+          <img loading="lazy" src="midia/vagabond-prece.jpg" alt="Musashi em prece com a katana na cintura">
+          <figcaption>CALMA</figcaption>
+        </figure>
+        <figure class="m-panel m3">
+          <img loading="lazy" src="midia/vagabond-campo.jpg" alt="Musashi de pé entre as pedras e o capim alto">
+          <figcaption>CAMINHO</figcaption>
+        </figure>
+        <figure class="m-panel m4">
+          <img loading="lazy" src="midia/vagabond-fogueira.jpg" alt="Musashi perto da fogueira sob o céu estrelado">
+          <figcaption>NOITE</figcaption>
+        </figure>
+        <figure class="m-panel m5">
+          <img loading="lazy" src="midia/vagabond-gotas.jpg" alt="Painel de gotas e olhares de Vagabond">
+          <figcaption>IRMANDADE</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- TRANSIÇÃO: TINTA PARA PAPEL DO CEEP -->
+    <div class="divider div-ink-paper" aria-hidden="true"></div>
+
+    <!-- 02 · CEEP & CEEP+ (MANGÁ EDITORIAL + VIDA DE DEV) -->
+    <section id="sala" class="school section" data-act="CEEP & Sala" data-theme="ceep">
+      <div class="school-grid-bg" aria-hidden="true"></div>
+      <div class="rail school-layout">
+        <div class="school-copy">
+          <p class="label"><i></i> MEMÓRIA 02 <b>/</b> CEEP &amp; CEEP+</p>
+          <h2>O cara que<br>falava com <em>todo mundo.</em></h2>
+          <p>A sala inteira tava naquela de se conhecer. Você já puxava papo com geral, Lucas. Entre um código, a camiseta do pinguim do Linux e o estande do <strong>CEEP+</strong>, a gente virou trio de verdade.</p>
+
+          <div class="dev-badge" aria-label="Ficha rápida do Lucas no CEEP+">
+            <span class="dot"></span>
+            <code>lucas@ceep-plus:~$ uptime 17y · status: online na resenha</code>
+          </div>
+
+          <button class="text-button" data-album="sala">Ver álbum completo do CEEP (8 fotos) <span>↗</span></button>
+        </div>
+
+        <div class="panels" aria-label="Fotos da sala de aula e do CEEP+">
+          <button class="frame p1 color-pop" data-album="sala" data-item="0" aria-label="Ampliar foto do Lucas no estande do CEEP+">
+            <img loading="lazy" src="midia/lucas-ceep-plus.jpg" alt="Lucas no estande do CEEP+ com camiseta do Linux e QR codes">
+            <span class="frame-tag">CEEP+ DEV</span>
+          </button>
+          <button class="frame p2" data-album="sala" data-item="1" aria-label="Ampliar foto da turma na sala">
+            <img loading="lazy" src="midia/sala-turma.webp" alt="Turma reunida entre as carteiras do CEEP">
+          </button>
+          <button class="frame p3" data-album="sala" data-item="2" aria-label="Ampliar foto da rodinha no celular">
+            <img loading="lazy" src="midia/sala-carteira.webp" alt="Lucas e Miguel em volta do celular na sala">
+          </button>
+          <button class="frame p4 color-pop" data-album="sala" data-item="3" aria-label="Ampliar retrato do Lucas no sol da sala">
+            <img loading="lazy" src="midia/lucas-sol-perfil.jpg" alt="Perfil do Lucas iluminado pelo sol na sala">
+          </button>
+          <button class="frame p5" data-album="sala" data-item="4" aria-label="Ampliar foto do Lucas posando na parede">
+            <img loading="lazy" src="midia/lucas-pose-parede.jpg" alt="Lucas posando de jaqueta marrom na parede da sala">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSIÇÃO: FAIXA DE ZOEIRA / ZINE -->
+    <div class="caution-tape" aria-hidden="true">
+      <div class="tape-track">
+        <span>⚠ ARQUIVOS DA ZOEIRA ⚠ BARBEARIA NA SALA ⚠ COCHILO NO CHÃO ⚠ MODO ÔNIBUS ⚠ SÓ QUEM VIVEU ⚠</span>
+        <span>⚠ ARQUIVOS DA ZOEIRA ⚠ BARBEARIA NA SALA ⚠ COCHILO NO CHÃO ⚠ MODO ÔNIBUS ⚠ SÓ QUEM VIVEU ⚠</span>
+      </div>
+    </div>
+
+    <!-- 03 · DOSSIÊ DA ZOEIRA (MURAL POLAROID / ZINE) -->
+    <section id="zoeira" class="zoeira section" data-act="Zoeira do Lucas" data-theme="zoeira">
+      <div class="rail">
+        <div class="zoeira-head">
+          <div>
+            <p class="label"><i></i> CAPÍTULO 03 <b>/</b> PROVAS INCONTROVERSAS</p>
+            <h2>Ninguém explica<br><em>o Lucas.</em></h2>
+          </div>
+          <div class="zoeira-intro">
+            <p>Fazer a barba no meio da sala usando o celular de espelho, apagar no ônibus de boca aberta, usar a mochila de travesseiro no chão… Um dia normal contigo já rende uma temporada inteira.</p>
+            <div class="zoeira-actions">
+              <button class="pill-btn" data-album="zoeira">Abrir mural inteiro (7 fotos) ↗</button>
+              <button class="pill-btn ghost" id="random-zoeira" type="button">Sortear uma pérola 🎲</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="polaroid-wall" aria-label="Mural de fotos engraçadas do Lucas">
+          <button class="polaroid tilt-l" data-album="zoeira" data-item="0">
+            <span class="sticker">🪒 BARBEARIA CEEP</span>
+            <img loading="lazy" src="midia/lucas-barba-sala.jpg" alt="Lucas fazendo a barba no meio da sala de aula">
+            <span class="cap">Espuma de barbear na carteira. O cara não tem limites.</span>
+          </button>
+
+          <button class="polaroid tilt-r" data-album="zoeira" data-item="1">
+            <span class="sticker">🏆 GOL DA VITÓRIA</span>
+            <img loading="lazy" src="midia/lucas-garrafa-comemorando.jpg" alt="Lucas comemorando com uma garrafa d'água na sala">
+            <span class="cap">Energia máxima de fim de aula com a garrafa pro alto.</span>
+          </button>
+
+          <button class="polaroid tilt-l2" data-album="zoeira" data-item="2">
+            <span class="sticker">💤 MODO AVIÃO</span>
+            <img loading="lazy" src="midia/lucas-onibus-dormindo.jpg" alt="Lucas dormindo de boca aberta no ônibus com Ícaro atrás">
+            <span class="cap">Desligou no ônibus — e o Ícaro registrando tudo lá atrás.</span>
+          </button>
+
+          <button class="polaroid tilt-r2" data-album="zoeira" data-item="3">
+            <span class="sticker">📸 ÂNGULO PERFEITO</span>
+            <img loading="lazy" src="midia/lucas-onibus-careta.jpg" alt="Selfie engraçada do Lucas no ônibus com Miguel atrás">
+            <span class="cap">A selfie mais lendária da excursão (com o Miguel espiando).</span>
+          </button>
+
+          <button class="polaroid tilt-l" data-album="zoeira" data-item="4">
+            <span class="sticker">🛌 HOTEL 5 ESTRELAS</span>
+            <img loading="lazy" src="midia/lucas-cochilo-chao.jpg" alt="Lucas dormindo com a mochila Nike de travesseiro">
+            <span class="cap">Mochila da Nike = travesseiro oficial do intervalo.</span>
+          </button>
+
+          <button class="polaroid tilt-r" data-album="zoeira" data-item="5">
+            <span class="sticker">💻 FOCO 1000%</span>
+            <img loading="lazy" src="midia/lucas-garrafa-pc.jpg" alt="Lucas concentrado no notebook mordendo a garrafa">
+            <span class="cap">Debugando o sistema enquanto mastiga a garrafa.</span>
+          </button>
+        </div>
+
+        <div class="reaction-bar" aria-label="Reações rápidas ao mural">
+          <span class="reaction-title">Nível de resenha:</span>
+          <button type="button" class="react-btn" data-react="barba">🪒 Barba na sala <b id="count-barba">17</b></button>
+          <button type="button" class="react-btn" data-react="sono">💤 Cochilo lendário <b id="count-sono">24</b></button>
+          <button type="button" class="react-btn" data-react="caos">🔥 Caos do trio <b id="count-caos">99</b></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSIÇÃO: INTERFERÊNCIA PARANORMAL -->
+    <div class="divider div-glitch" aria-hidden="true">
+      <span>SINAL INTERCEPTADO · FREQUÊNCIA PARANORMAL · NEX 99%</span>
+    </div>
+
+    <!-- 04 · ORDEM PARANORMAL / RPG DO CELLBIT -->
+    <section id="arquivo" class="case section" data-act="Ordem Paranormal" data-theme="ordem">
+      <div class="case-art"></div>
+      <div class="crt-scanlines" aria-hidden="true"></div>
+      <div class="rail case-body">
+        <p class="label"><i></i> ORDEM PARANORMAL <b>/</b> RPG DO CELLBIT · CASO #17</p>
+        <h2>O arquivo<br><em>do Lucas.</em></h2>
+        <p>Cellbit, RPG, anime… Só você pra ligar uma coisa na outra. A gente zoa teus gostos estranhos, mas é justamente isso que deixa a resenha com a tua cara.</p>
+
+        <div class="evidence">
+          <button data-album="cinema">
+            <span class="e-id">01</span>
+            <span>O trio no cinema</span>
+            <small>2 FOTOS</small>
+            <b>↗</b>
+          </button>
+          <button data-album="videos">
+            <span class="e-id">02</span>
+            <span>Achados da câmera</span>
+            <small>4 VÍDEOS</small>
+            <b>▷</b>
+          </button>
+          <button data-album="zoeira" data-item="6">
+            <span class="e-id">03</span>
+            <span>Olhar de suspeito na sala</span>
+            <small>1 ARQUIVO</small>
+            <b>↗</b>
+          </button>
+        </div>
+
+        <p class="case-note">A piada pesava, alguém te xingava e você ria junto. No outro dia, todo mundo amigo de novo.</p>
+
+        <aside class="die-desk" aria-label="Dado de memórias">
+          <button id="roll" class="roll" type="button">
+            <span class="die-face" aria-hidden="true">
+              <svg viewBox="0 0 72 72"><path d="M36 3 65 19 68 49 36 69 5 50 7 20Z M36 3 20 24 7 20 M36 3l16 21 13-5 M20 24h32l-16 28z M5 50l15-26 16 45 16-45 16 25 M5 50l31 2 32-3"/></svg>
+              <b id="die-number">?</b>
+            </span>
+            <span>
+              <small>TESTE DE INVESTIGAÇÃO</small>
+              <strong>Rolar o D20</strong>
+            </span>
+          </button>
+          <div role="status" id="roll-status">O dado sorteia qualquer pista ou vídeo do dossiê.</div>
+          <button id="find" class="found" type="button" hidden>
+            <img alt="" id="find-thumb">
+            <span id="find-label"></span>
+            <b aria-hidden="true">↗</b>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TRANSIÇÃO: NÉVOA DAS CATARATAS -->
+    <div class="divider div-mist" aria-hidden="true"></div>
+
+    <!-- 05 · FOZ DO IGUAÇU / CATARATAS -->
+    <section id="foz" class="foz section" data-act="Cataratas" data-theme="foz">
+      <div class="foz-land"></div>
+      <div class="foz-wash"></div>
+      <div class="mist-layer" aria-hidden="true"></div>
+      <div class="petals" aria-hidden="true"></div>
+      <div class="rail foz-body">
+        <div class="foz-card">
+          <p class="label"><i></i> FOZ DO IGUAÇU <b>/</b> PARANÁ</p>
+          <h2>Nós três<br><em>em Foz.</em></h2>
+          <p>O barulho das Cataratas, as camisetas do Linux iguais, o cochilo épico no ônibus e a gente tentando caber inteiro na foto.</p>
+          <button class="text-button" data-album="foz">Abrir o álbum de Foz (4 fotos) <span>↗</span></button>
+        </div>
+        <div class="foz-thumbs" aria-label="Prévia do álbum de Foz">
+          <button data-album="foz" data-item="0" aria-label="Abrir foto do trio nas Cataratas">
+            <img loading="lazy" src="midia/cataratas-trio-limpo.jpg" alt="Ícaro, Miguel e Lucas abraçados nas Cataratas">
+          </button>
+          <button data-album="foz" data-item="1" aria-label="Abrir foto da galera nas Cataratas">
+            <img loading="lazy" src="midia/cataratas-galera.webp" alt="A galera reunida nas Cataratas">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSIÇÃO: ZIGZAG ARCADE GHOST STATION -->
+    <div class="divider div-brawl" aria-hidden="true"></div>
+
+    <!-- 06 · BRAWL STARS / GUS · KINDAPYRU TOP 1 GLOBAL -->
+    <section id="gus" class="arena section" data-act="Brawl Stars" data-theme="brawl">
+      <div class="ghost-station-bg" aria-hidden="true"></div>
+      <div class="ghost-station-wash" aria-hidden="true"></div>
+      <div class="brawl-pattern" aria-hidden="true"></div>
+      <div class="arena-rays" aria-hidden="true"></div>
+      <div id="ghost-swarm" class="ghost-swarm" aria-hidden="true"></div>
+      <div class="station-fog fog1" aria-hidden="true"></div>
+      <div class="station-fog fog2" aria-hidden="true"></div>
+      <div class="rail arena-body">
+        <div class="arena-text">
+          <p class="label"><i></i> BRAWL STARS <b>/</b> GHOST STATION · GUS</p>
+
+          <div class="player-tag">
+            <img src="midia/gus-pin.png?v=8" alt="Adesivo oficial do Gus e Spooky">
+            <div>
+              <small>RANKING MUNDIAL · BRAWLER GUS</small>
+              <strong>kindapyru <em>#1 GLOBAL</em></strong>
+            </div>
+          </div>
+
+          <h2>TOP 1<br><em>GLOBAL.</em></h2>
+          <p>De todo mundo no planeta jogando de Gus, quem ficou no topo do ranking foi você, <strong>kindapyru</strong>. E ainda tem a história de ter ganhado do <strong>Physic</strong> — como é que a gente ia deixar essa passar?</p>
+
+          <button class="physic-chip" data-album="brawl" data-item="0">
+            <img loading="lazy" src="midia/print-physic.jpg" alt="Print lendário sobre vencer o Physic">
+            <span>
+              <small>PROVA HISTÓRICA</small>
+              <strong>“Nem um deles já ganharam do Physic 🤫”</strong>
+            </span>
+            <b>↗</b>
+          </button>
+
+          <div class="game" aria-label="Mini-game do Spooky">
+            <div class="game-top">
+              <span id="score" role="status">Estoure os 3 Spookys para carregar o Super do kindapyru!</span>
+              <div class="super-bar" aria-hidden="true"><i id="super-fill"></i></div>
+            </div>
+            <div id="targets" aria-label="Balões do Spooky">
+              <button type="button" aria-label="Estourar primeiro Spooky"><span class="spooky-face"></span></button>
+              <button type="button" aria-label="Estourar segundo Spooky"><span class="spooky-face"></span></button>
+              <button type="button" aria-label="Estourar terceiro Spooky"><span class="spooky-face"></span></button>
+            </div>
+            <button id="replay" type="button" hidden>Jogar de novo ↻</button>
+          </div>
+        </div>
+
+        <div class="gus-stage">
+          <div class="gus-aura" aria-hidden="true"></div>
+          <div id="gus-burst" class="gus-burst" aria-hidden="true"></div>
+          <figure class="gus-card gold-skin" id="gus-card" tabindex="0" role="button" aria-label="Ativar Super Spooky Shield do Gus">
+            <span class="trophy-pill">🏆 #1 GLOBAL</span>
+            <span class="super-callout" id="super-callout" aria-live="polite">⚡ SPOOKY SHIELD · +5200 HP</span>
+            <div class="holo-glare" aria-hidden="true"></div>
+            <div class="spooky-shield" id="spooky-shield" aria-hidden="true"></div>
+            <img id="gus-photo" loading="lazy" src="midia/gus-ouro.png?v=9" alt="True Gold Gus do Brawl Stars segurando o balão Spooky dourado">
+            <figcaption>
+              <div>
+                <small id="gus-skin-label">TRUE GOLD GUS</small>
+                <strong>kindapyru</strong>
+              </div>
+              <span>★</span>
+            </figcaption>
+          </figure>
+          <div class="gus-controls">
+            <button type="button" id="trigger-super" class="super-btn locked" aria-disabled="true"><span class="lock-ico" id="super-lock">🔒</span> <span id="super-btn-label">Super bloqueado (0/3)</span></button>
+            <div class="skin-switcher" role="group" aria-label="Trocar arte do Gus">
+              <button type="button" class="active" data-skin="midia/gus-ouro.png?v=9" data-label="TRUE GOLD GUS">Ouro</button>
+              <button type="button" data-skin="midia/gus-3d.png?v=10" data-label="GUS CLÁSSICO">Clássico</button>
+              <button type="button" data-skin="midia/gus-trem.jpg" data-label="GHOST STATION">Trem</button>
+              <button type="button" data-skin="midia/gus-espiando.jpg" data-label="SPOOKY PEEK">Spooky</button>
+              <button type="button" data-skin="midia/gus-gruesome.png?v=10" data-label="GRUESOME GUS">Gruesome</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · EPÍLOGO / GRANDE FINAL DOS 17 ANOS -->
+    <section id="fim" class="ending section" data-act="Feliz 17 Anos" data-theme="epilogo">
+      <div class="ending-watermark" aria-hidden="true"></div>
+      <div class="petals" aria-hidden="true"></div>
+      <div class="rail ending-body">
+        <div class="ending-photos">
+          <figure class="print main-print">
+            <img loading="lazy" src="midia/cataratas-trio-limpo.jpg" alt="Ícaro, Miguel e Lucas abraçados nas Cataratas">
+            <figcaption>Foz do Iguaçu · Ícaro, Miguel e Lucas</figcaption>
+          </figure>
+          <figure class="print mini-print">
+            <img loading="lazy" src="midia/cinema.webp" alt="O trio no cinema">
+            <figcaption>O trio no cinema</figcaption>
+          </figure>
+        </div>
+
+        <div class="letter">
+          <p class="label"><i></i> DE ÍCARO E MIGUEL · 17 ANOS</p>
+          <h2>Feliz aniversário,<br><em>Lucas!</em></h2>
+          <p>Achou que a gente tinha esquecido dos teus <strong>17 anos</strong>, mano? Montamos esse site com as nossas fotos, as zoeiras da sala, Vagabond, Ordem Paranormal e teu Top 1 de Gus pra te mostrar o quanto você é importante pra gente.</p>
+          <p><strong>Eu e o Miguel gostamos muito de você, Lucas — de verdade.</strong> Mesmo no meio de tanta resenha e zoeira, saiba que a gente torce demais por você e sempre vai querer o melhor pra tua vida, em cada conquista e em cada passo que você der.</p>
+          <p>Ainda vamos ser três grandes empresários, viajar o mundo e gastar uma grana juntos. Em cada país, outra foto com essa mesma pose. Conta sempre com a gente — fechado?</p>
+          <p class="signature">Ícaro e Miguel</p>
+
+          <div class="birthday-box">
+            <div class="candles" aria-label="Velas do trio">
+              <button type="button" class="candle" data-name="Ícaro" aria-label="Assoprar vela do Ícaro">
+                <span class="flame"></span>
+                <span class="wax"></span>
+                <small>Ícaro</small>
+              </button>
+              <button type="button" class="candle" data-name="Lucas" aria-label="Assoprar vela do Lucas">
+                <span class="flame"></span>
+                <span class="wax tall"></span>
+                <small>Lucas · 17</small>
+              </button>
+              <button type="button" class="candle" data-name="Miguel" aria-label="Assoprar vela do Miguel">
+                <span class="flame"></span>
+                <span class="wax"></span>
+                <small>Miguel</small>
+              </button>
+            </div>
+            <p id="wish-status" role="status">Clique nas 3 velas (ou no botão abaixo) para fazer o pedido dos 17 anos!</p>
+            <div class="ending-actions">
+              <button type="button" id="celebrate" class="celebrate-btn">🎉 Comemorar 17 anos</button>
+              <a class="text-button" href="#inicio">Voltar ao começo <span>↑</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="album" aria-labelledby="album-title">
+    <div class="modal-head">
+      <div>
+        <small id="album-count"></small>
+        <h3 id="album-title"></h3>
+      </div>
+      <button id="close" aria-label="Fechar álbum">×</button>
+    </div>
+    <div id="media"></div>
+    <div class="modal-foot">
+      <p id="legend" aria-live="polite"></p>
+      <button id="prev" aria-label="Mídia anterior">‹</button>
+      <button id="next" aria-label="Próxima mídia">›</button>
+    </div>
+  </dialog>
+</body>
+</html>
