@@ -5,21 +5,31 @@ const screen = prologue.querySelector('.screen');
 const mangaStrip = byId('trilha-manga');
 const dossier = byId('arquivo');
 const foz = byId('foz');
+const pokeSection = byId('pokemon');
 const arena = byId('gus');
 const readLine = byId('readline');
+const headerJourney = byId('header-journey');
 const chapterMark = byId('chapter-mark');
+const chapterEmoji = byId('chapter-emoji');
+const chapterStep = byId('chapter-step');
+const chapterName = byId('chapter-name');
+const journeyDots = [...document.querySelectorAll('#journey-dots i')];
+const wickHead = byId('wick-head');
+const wickSparks = byId('wick-sparks');
 const album = byId('album');
 const media = byId('media');
 const railLinks = [...document.querySelectorAll('.chapter-rail a')];
 
 const chapters = [
-  { el: byId('inicio'), label: 'Vagabond', theme: 'vagabond', idx: 1 },
-  { el: byId('sala'), label: 'CEEP & Sala', theme: 'ceep', idx: 2 },
-  { el: byId('zoeira'), label: 'Zoeira do Lucas', theme: 'zoeira', idx: 3 },
-  { el: byId('arquivo'), label: 'Ordem Paranormal', theme: 'ordem', idx: 4 },
-  { el: byId('foz'), label: 'Cataratas', theme: 'foz', idx: 5 },
-  { el: byId('gus'), label: 'Brawl Stars · Gus', theme: 'brawl', idx: 6 },
-  { el: byId('fim'), label: 'Feliz 17 Anos', theme: 'epilogo', idx: 7 }
+  { el: byId('inicio'), label: 'Prólogo', emoji: '⚔️', theme: 'vagabond', idx: 1 },
+  { el: byId('sala'), label: 'CEEP & Sala', emoji: '💻', theme: 'ceep', idx: 2 },
+  { el: byId('zoeira'), label: 'Zoeira', emoji: '🤣', theme: 'zoeira', idx: 3 },
+  { el: byId('arquivo'), label: 'Ordem Paranormal', emoji: '🎲', theme: 'ordem', idx: 4 },
+  { el: byId('foz'), label: 'Foz do Iguaçu', emoji: '🌊', theme: 'foz', idx: 5 },
+  { el: byId('pokemon'), label: 'Pokémon & Infância', emoji: '✨', theme: 'pokemon', idx: 6 },
+  { el: byId('gus'), label: 'Gus #1 Global', emoji: '👻', theme: 'brawl', idx: 7 },
+  { el: byId('fim'), label: 'Feliz 17 Anos', emoji: '🎂', theme: 'epilogo', idx: 8 },
+  { el: byId('futuro'), label: 'Seu Futuro', emoji: '🔮', theme: 'futuro', idx: 9 }
 ];
 
 const clamp = value => Math.max(0, Math.min(1, value));
@@ -28,15 +38,41 @@ const range = (value, start, end) => clamp((value - start) / (end - start));
 /* ===== WEB AUDIO SYNTH (THEMED CHIMES) ===== */
 let soundOn = false;
 let audio;
+const soundBtn = byId('sound');
+const soundIco = byId('sound-ico');
+const soundText = byId('soundtext');
 const themeChimes = {
   vagabond: [293.66, 392.0],
   ceep: [440, 554.37],
   zoeira: [349.23, 523.25],
   ordem: [196, 185],
   foz: [329.63, 493.88],
+  pokemon: [587.33, 739.99, 880, 1174.66],
   brawl: [523.25, 659.25, 783.99],
-  epilogo: [392, 493.88, 587.33, 783.99]
+  epilogo: [392, 493.88, 587.33, 783.99],
+  futuro: [220, 277.18, 329.63, 440, 554.37]
 };
+const soundThemes = {
+  vagabond: { ico: '🎐', off: 'Som off', on: 'Som · Zen', wave: 'sine' },
+  ceep: { ico: '📟', off: 'Som off', on: 'Som · Dev', wave: 'triangle' },
+  zoeira: { ico: '📢', off: 'Som off', on: 'Som · Caos', wave: 'triangle' },
+  ordem: { ico: '📻', off: 'Sem sinal', on: 'Sinal · ON', wave: 'sawtooth' },
+  foz: { ico: '💧', off: 'Som off', on: 'Som · Foz', wave: 'sine' },
+  pokemon: { ico: '🎮', off: 'SFX off', on: 'Shiny · ON', wave: 'triangle' },
+  brawl: { ico: '⚡', off: 'SFX off', on: 'SFX · Gus', wave: 'triangle' },
+  epilogo: { ico: '🕯️', off: 'Som off', on: 'Som · 17', wave: 'sine' },
+  futuro: { ico: '🔮', off: 'Som off', on: 'Oráculo · ON', wave: 'sine' }
+};
+
+function syncSoundButton(theme = currentTheme) {
+  const cfg = soundThemes[theme] || soundThemes.vagabond;
+  if (soundBtn) {
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    soundBtn.setAttribute('aria-label', soundOn ? 'Desativar som' : 'Ativar som');
+  }
+  if (soundIco) soundIco.textContent = cfg.ico;
+  if (soundText) soundText.textContent = soundOn ? cfg.on : cfg.off;
+}
 
 function chime(notes, type = 'sine') {
   if (!soundOn || !audio) return;
@@ -56,15 +92,19 @@ function chime(notes, type = 'sine') {
   });
 }
 
-byId('sound').onclick = () => {
+soundBtn.onclick = () => {
   const Context = window.AudioContext || window.webkitAudioContext;
   if (!Context) return;
   audio ??= new Context();
   soundOn = !soundOn;
-  byId('sound').setAttribute('aria-pressed', String(soundOn));
-  byId('sound').setAttribute('aria-label', soundOn ? 'Desativar som' : 'Ativar som');
-  byId('soundtext').textContent = soundOn ? 'Som ligado' : 'Som desligado';
-  if (soundOn) chime([392, 523.25, 659.25]);
+  syncSoundButton();
+  if (!reduce.matches) {
+    soundBtn.classList.remove('sound-pop');
+    void soundBtn.offsetWidth;
+    soundBtn.classList.add('sound-pop');
+  }
+  const cfg = soundThemes[currentTheme] || soundThemes.vagabond;
+  if (soundOn) chime(themeChimes[currentTheme] || [392, 523.25, 659.25], cfg.wave);
 };
 
 /* ===== SAKURA PETALS ===== */
@@ -91,6 +131,107 @@ let raf = 0;
 let lastHero = -1;
 let cutPlayed = false;
 let currentTheme = 'vagabond';
+let currentChapterIdx = 0;
+let lastScrollY = window.scrollY;
+let lastSparkAt = 0;
+let lastWickX = 10;
+let leanTimer = 0;
+const sparkPalette = ['#fff8cc', '#ffe066', '#ffaa2b', '#ff6d1f'];
+
+function spawnWickSpark(xPx, count = 1, dir = 1) {
+  if (!wickSparks || reduce.matches) return;
+  for (let i = 0; i < count; i++) {
+    const spark = document.createElement('span');
+    spark.className = 'wick-spark';
+    const size = (1.8 + Math.random() * 1.9).toFixed(1);
+    const dur = Math.round(480 + Math.random() * 320);
+    const driftX = (-dir * (6 + Math.random() * 20) + (Math.random() - 0.5) * 16).toFixed(1);
+    const driftY = (-(14 + Math.random() * 20)).toFixed(1);
+    spark.style.left = xPx.toFixed(1) + 'px';
+    spark.style.setProperty('--sz', size + 'px');
+    spark.style.setProperty('--sd', dur + 'ms');
+    spark.style.setProperty('--sx', driftX + 'px');
+    spark.style.setProperty('--sy', driftY + 'px');
+    spark.style.setProperty('--sc', sparkPalette[Math.floor(Math.random() * sparkPalette.length)]);
+    wickSparks.append(spark);
+    setTimeout(() => spark.remove(), dur + 40);
+  }
+}
+
+function updateCandleWick(progress, scrollDelta) {
+  const trackW = wickHead?.parentElement?.clientWidth || window.innerWidth;
+  const xPx = Math.max(10, Math.min(trackW - 10, progress * trackW));
+  lastWickX = xPx;
+  readLine.style.transform = 'scaleX(' + (xPx / Math.max(1, trackW)).toFixed(4) + ')';
+  if (!wickHead) return;
+  wickHead.style.left = xPx.toFixed(1) + 'px';
+  wickHead.style.setProperty('--flame-scale', (0.9 + progress * 0.34).toFixed(3));
+
+  if (!reduce.matches && Math.abs(scrollDelta) > 1.5) {
+    const lean = Math.max(-18, Math.min(18, -scrollDelta * 0.42));
+    wickHead.style.setProperty('--flame-lean', lean.toFixed(1) + 'deg');
+    clearTimeout(leanTimer);
+    leanTimer = setTimeout(() => wickHead.style.setProperty('--flame-lean', '0deg'), 150);
+
+    const now = performance.now();
+    if (now - lastSparkAt > 58) {
+      lastSparkAt = now;
+      spawnWickSpark(xPx, Math.abs(scrollDelta) > 36 ? 2 : 1, scrollDelta >= 0 ? 1 : -1);
+    }
+  }
+}
+
+function updateHeaderChapter(active, initial = false) {
+  const prevIdx = currentChapterIdx;
+  const nextIdx = active.idx;
+  const pos = (nextIdx - 1) / Math.max(1, chapters.length - 1);
+
+  if (!initial && prevIdx && prevIdx !== nextIdx && headerJourney && !reduce.matches) {
+    const prevChapter = chapters[prevIdx - 1];
+    const prevPos = (prevIdx - 1) / Math.max(1, chapters.length - 1);
+    const ghost = document.createElement('span');
+    ghost.className = 'journey-ghost';
+    ghost.textContent = prevChapter.emoji + ' ' + prevChapter.label;
+    ghost.style.left = (prevPos * 100).toFixed(3) + '%';
+    ghost.style.transform = 'translate(' + (-prevPos * 100).toFixed(3) + '%, -50%)';
+    headerJourney.append(ghost);
+    setTimeout(() => ghost.remove(), 580);
+  }
+
+  currentChapterIdx = nextIdx;
+  if (chapterMark) {
+    chapterMark.style.left = (pos * 100).toFixed(3) + '%';
+    chapterMark.style.transform = 'translate(' + (-pos * 100).toFixed(3) + '%, -50%)';
+    chapterMark.href = '#' + active.el.id;
+    chapterMark.setAttribute('aria-label', 'Capítulo ' + nextIdx + ' de ' + chapters.length + ': ' + active.label);
+  }
+  if (chapterStep) chapterStep.textContent = String(nextIdx).padStart(2, '0') + '/' + String(chapters.length).padStart(2, '0');
+
+  if (chapterEmoji) {
+    chapterEmoji.textContent = active.emoji;
+    if (!initial && !reduce.matches) {
+      chapterEmoji.classList.remove('pop');
+      void chapterEmoji.offsetWidth;
+      chapterEmoji.classList.add('pop');
+    }
+  }
+
+  if (chapterName) {
+    chapterName.textContent = active.label;
+    if (!initial && !reduce.matches) {
+      chapterName.classList.remove('reveal-fwd', 'reveal-back');
+      void chapterName.offsetWidth;
+      chapterName.classList.add(nextIdx >= prevIdx ? 'reveal-fwd' : 'reveal-back');
+    }
+  }
+
+  journeyDots.forEach((dot, i) => {
+    dot.classList.toggle('passed', i < nextIdx - 1);
+    dot.classList.toggle('current', i === nextIdx - 1);
+  });
+
+  if (!initial) spawnWickSpark(lastWickX, 4, nextIdx >= prevIdx ? 1 : -1);
+}
 
 function heroProgress(p) {
   const style = screen.style;
@@ -135,22 +276,29 @@ function redraw() {
     lastHero = p;
   }
 
-  readLine.style.transform = 'scaleX(' + clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - viewport)) + ')';
+  const scrollDelta = scrollY - lastScrollY;
+  lastScrollY = scrollY;
+  const progress = clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - viewport));
+  updateCandleWick(progress, scrollDelta);
 
   let active = chapters[0];
   for (let i = 1; i < chapters.length; i++) {
     if (chapters[i].el.getBoundingClientRect().top >= viewport * 0.45) break;
     active = chapters[i];
   }
+  if (progress > 0.985) active = chapters[chapters.length - 1];
 
-  const label = String(active.idx).padStart(2, '0') + ' / 07   ·   ' + active.label.toUpperCase();
-  if (chapterMark.textContent !== label) chapterMark.textContent = label;
+  if (currentChapterIdx !== active.idx) {
+    updateHeaderChapter(active, currentChapterIdx === 0);
+  }
 
   if (currentTheme !== active.theme) {
     currentTheme = active.theme;
     document.body.dataset.theme = currentTheme;
+    syncSoundButton(currentTheme);
     railLinks.forEach(a => a.classList.toggle('active', a.dataset.target === active.el.id));
-    chime(themeChimes[currentTheme] || [440]);
+    const cfg = soundThemes[currentTheme] || soundThemes.vagabond;
+    chime(themeChimes[currentTheme] || [440], cfg.wave);
   }
 
   if (reduce.matches) return;
@@ -175,6 +323,14 @@ function redraw() {
     const v = clamp((viewport - f.top) / (viewport + f.height));
     foz.style.setProperty('--flow', ((v - 0.5) * 7).toFixed(2) + '%');
     foz.style.setProperty('--gray', (1 - range(v, 0.1, 0.5)).toFixed(3));
+  }
+
+  if (pokeSection) {
+    const pk = pokeSection.getBoundingClientRect();
+    if (pk.top < viewport && pk.bottom > 0) {
+      const v = clamp((viewport - pk.top) / (viewport + pk.height));
+      pokeSection.style.setProperty('--poke-zoom', (1.08 - v * 0.07).toFixed(3));
+    }
   }
 
   const a = arena.getBoundingClientRect();
@@ -218,7 +374,13 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 });
 
 railLinks[0]?.classList.add('active');
+syncSoundButton(currentTheme);
 redraw();
+if (wickHead && !reduce.matches) {
+  wickHead.classList.add('igniting');
+  spawnWickSpark(lastWickX, 5, 1);
+  setTimeout(() => wickHead.classList.remove('igniting'), 820);
+}
 
 /* ===== ALBUMS & LIGHTBOX MODAL ===== */
 const collections = {
@@ -272,15 +434,39 @@ const collections = {
       ['lucas-onibus-careta.jpg', 'A selfie clássica no ônibus da viagem com o Miguel atrás.']
     ]
   },
+  pokemon: {
+    name: 'Pokémon, Infância & Família · Matheus Baldi',
+    items: [
+      ['lucas-snorlax-card.jpg', 'Carta oficial N° 0143 Snorlax — a grande inspiração do Lucas antigamente (Habilidade: Esfomeado).'],
+      ['lucas-matheus-infancia.jpg', 'Lucas pequeno com o primo Matheus Baldi — parceiro de brincadeiras e memórias de família.'],
+      ['matheus-baldi-azul.jpg', 'Matheus Baldi no modo respeito máximo de camisa azul e relógio dourado.'],
+      ['matheus-baldi-loiro.jpg', 'Até o primo Matheus Baldi desbloqueou a versão Shiny dele.'],
+      ['matheus-baldi-olhar.png', 'O olhar desconfiado do Matheus Baldi flagrando o Lucas usando hack de Pokémon Shiny de novo.']
+    ]
+  },
   brawl: {
     name: 'Brawl Stars · kindapyru #1 Global',
     items: [
       ['print-physic.jpg', '“Na escola me chamam de esquisito, mas nem um deles já ganharam do Physic 🤫” — kindapyru.'],
       ['gus-ouro.png', 'True Gold Gus — a skin dourada digna do TOP 1 GLOBAL kindapyru.'],
       ['gus-3d.png', 'Gus e Spooky — o brawler que o kindapyru levou ao TOP 1 GLOBAL.'],
-      ['gus-trem.jpg', 'Ghost Station: a estação fantasma oficial do Gus.'],
-      ['gus-espiando.jpg', 'Spooky espiando antes de puxar o escudo pro time.'],
-      ['gus-gruesome.png', 'Gruesome Gus — skin braba da coleção.']
+      ['gus-gruesome.png', 'Gruesome Gus — skin braba da coleção.'],
+      ['gus-campeao.png', 'World Champion Gus — skin de campeão mundial digna do kindapyru.'],
+      ['gus-sally.png', 'Balloon Sally — skin estilosa da coleção LINE FRIENDS do Gus.'],
+      ['gus-grim.png', 'Grim Gus — versão demoníaca pesada do Gus.'],
+      ['gus-will.png', 'Will Gus — colaboração de Stranger Things com o Spooky cheio de luzes.']
+    ]
+  },
+  futuro: {
+    name: 'Oráculo · Visões do Futuro do Trio (2031–2037)',
+    items: [
+      ['futuro-mansao.jpg', 'Visão I (2031) — O trio de terno alinhado diante da mansão, Ferrari e Lamborghini na garagem.'],
+      ['futuro-iate.jpg', 'Visão II (2032) — Brindando em alto-mar num superiate no Mediterrâneo com helicóptero no convés.'],
+      ['futuro-cassino.jpg', 'Visão III (2033) — Noite VIP em Monte Carlo, dando all-in com a mesma risada da sala do CEEP.'],
+      ['futuro-f1.jpg', 'Visão IV (2034) — Paddock Club da Fórmula 1 no GP de Mônaco vendo a corrida de camarote.'],
+      ['futuro-alpes.jpg', 'Visão V (2035) — Férias de inverno no chalé particular nos Alpes Suíços com helicóptero pronto.'],
+      ['futuro-ibiza.jpg', 'Visão VI (2036) — Sunset VIP em Ibiza comemorando mais um verão europeu juntos.'],
+      ['futuro-polo.jpg', 'Visão VII (2037) — Clube de Polo em Londres: três grandes empresários, mesma irmandade de sempre.']
     ]
   }
 };
@@ -571,19 +757,25 @@ if (gusCard) {
 }
 triggerSuperBtn.onclick = activateGusSuper;
 
+const skinThemeClasses = [
+  'gold-skin',
+  'classic-skin',
+  'gruesome-skin',
+  'champion-skin',
+  'sally-skin',
+  'grim-skin',
+  'will-skin'
+];
+
 document.querySelectorAll('.skin-switcher button').forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll('.skin-switcher button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    const src = btn.dataset.skin;
-    gusPhoto.src = src;
+    gusPhoto.src = btn.dataset.skin;
+    if (btn.dataset.alt) gusPhoto.alt = btn.dataset.alt;
     gusSkinLabel.textContent = btn.dataset.label;
-    const isCover = src.includes('gus-trem') || src.includes('gus-espiando');
-    gusCard.classList.toggle('cover-skin', isCover);
-    gusCard.classList.toggle('dark-skin', src.includes('gus-trem'));
-    gusCard.classList.toggle('gold-skin', src.includes('gus-ouro'));
-    gusCard.classList.toggle('classic-skin', src.includes('gus-3d'));
-    gusCard.classList.toggle('gruesome-skin', src.includes('gus-gruesome'));
+    gusCard.classList.remove(...skinThemeClasses);
+    if (btn.dataset.theme) gusCard.classList.add(btn.dataset.theme);
     gusCard.classList.remove('unlock-pop');
     void gusCard.offsetWidth;
     gusCard.classList.add('unlock-pop');
@@ -717,3 +909,273 @@ candles.forEach(candle => {
 });
 
 byId('celebrate').onclick = celebrateBirthday;
+
+/* ===== POKÉMON & INFÂNCIA: SHINY HACK + 3D SNORLAX CARD + FLOATERS ===== */
+const pokeFloaters = byId('poke-floaters');
+const shinyField = byId('shiny-field');
+const snorlaxCard = byId('snorlax-card');
+const snorlaxPill = byId('snorlax-pill');
+const shinyBurst = byId('shiny-burst');
+const shinyToggle = byId('shiny-toggle');
+const shinyBtnLabel = byId('shiny-btn-label');
+const shinyStatus = byId('shiny-status');
+let shinyActive = false;
+
+if (pokeFloaters) {
+  const pokeSvgs = [
+    /* Poké Ball */
+    `<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="18" fill="#f8fafc" stroke="#121622" stroke-width="2.6"/><path d="M4 22a18 18 0 0 1 36 0Z" fill="#ef4444" stroke="#121622" stroke-width="2.6"/><line x1="4" y1="22" x2="40" y2="22" stroke="#121622" stroke-width="3.2"/><circle cx="22" cy="22" r="5.5" fill="#fff" stroke="#121622" stroke-width="2.6"/><circle cx="22" cy="22" r="2.2" fill="#e2e8f0"/></svg>`,
+    /* Master Ball */
+    `<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="18" fill="#f8fafc" stroke="#121622" stroke-width="2.6"/><path d="M4 22a18 18 0 0 1 36 0Z" fill="#7c3aed" stroke="#121622" stroke-width="2.6"/><ellipse cx="13" cy="14" rx="4.2" ry="3.2" transform="rotate(-24 13 14)" fill="#ec4899"/><ellipse cx="31" cy="14" rx="4.2" ry="3.2" transform="rotate(24 31 14)" fill="#ec4899"/><path d="M17.5 16V10l4.5 4.2L26.5 10v6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="22" x2="40" y2="22" stroke="#121622" stroke-width="3.2"/><circle cx="22" cy="22" r="5.5" fill="#fff" stroke="#121622" stroke-width="2.6"/></svg>`,
+    /* Chibi Sleeping Snorlax */
+    `<svg viewBox="0 0 48 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11 16 7 6l10 5a16 14 0 0 1 14 0l10-5-4 10c2.5 3 4 6.6 4 10.6C41 35 33.4 40 24 40S7 35 7 26.6C7 22.6 8.5 19 11 16Z" fill="#2c5e74" stroke="#101a28" stroke-width="2.4"/><path d="M12 24c0-5.5 5-9 12-9s12 3.5 12 9c0 6.5-5.2 12-12 12s-12-5.5-12-12Z" fill="#f5e6c8"/><path d="M16 23.5h5M27 23.5h5" stroke="#101a28" stroke-width="2.3" stroke-linecap="round"/><path d="M20 29c2.5 1.4 5.5 1.4 8 0" stroke="#101a28" stroke-width="2" stroke-linecap="round"/><polygon points="21,29 22,26.8 23,29" fill="#fff"/><polygon points="25,29 26,26.8 27,29" fill="#fff"/></svg>`,
+    /* Ultra Ball */
+    `<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="18" fill="#f8fafc" stroke="#121622" stroke-width="2.6"/><path d="M4 22a18 18 0 0 1 36 0Z" fill="#1e2433" stroke="#121622" stroke-width="2.6"/><path d="M14 7v14M30 7v14M14 14h16" stroke="#ffcb05" stroke-width="3.2"/><line x1="4" y1="22" x2="40" y2="22" stroke="#121622" stroke-width="3.2"/><circle cx="22" cy="22" r="5.5" fill="#fff" stroke="#121622" stroke-width="2.6"/></svg>`,
+    /* Electric Energy Symbol */
+    `<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="17" fill="#ffcb05" stroke="#121622" stroke-width="2.4"/><polygon points="24,8 13,24 21,24 18,36 31,19 23,19" fill="#121622"/></svg>`,
+    /* Great Ball */
+    `<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="18" fill="#f8fafc" stroke="#121622" stroke-width="2.6"/><path d="M4 22a18 18 0 0 1 36 0Z" fill="#2563eb" stroke="#121622" stroke-width="2.6"/><path d="M10 13l7 5M34 13l-7 5" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/><line x1="4" y1="22" x2="40" y2="22" stroke="#121622" stroke-width="3.2"/><circle cx="22" cy="22" r="5.5" fill="#fff" stroke="#121622" stroke-width="2.6"/></svg>`,
+    /* Shiny Star Emblem */
+    `<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 4l4.5 13.5L40 22l-13.5 4.5L22 40l-4.5-13.5L4 22l13.5-4.5Z" fill="#ffe46b" stroke="#ff9e22" stroke-width="2"/><path d="M22 12l2.2 7.8L32 22l-7.8 2.2L22 32l-2.2-7.8L12 22l7.8-2.2Z" fill="#fff"/></svg>`,
+    /* Fire Energy Symbol */
+    `<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="17" fill="#ef4444" stroke="#121622" stroke-width="2.4"/><path d="M23 10c1 6-6 9-6 15a7 7 0 0 0 14 0c0-5-3-8-4-11-1 2-2 3-4 2 1-2 1-4 0-6Z" fill="#ffe066"/></svg>`,
+    /* Water Energy Symbol */
+    `<svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="17" fill="#38bdf8" stroke="#121622" stroke-width="2.4"/><path d="M22 10c-5.5 7.5-8 11.5-8 15.5a8 8 0 0 0 16 0c0-4-2.5-8-8-15.5Z" fill="#0f2942"/><path d="M18.5 27a3.5 3.5 0 0 0 3.5 3" stroke="#bae6fd" stroke-width="2" stroke-linecap="round"/></svg>`
+  ];
+  const floatSpecs = [
+    [5, 34, 13, -1.5, 0], [14, 30, 15, -7.2, 4], [24, 38, 16, -4.1, 2],
+    [35, 28, 12.5, -9.0, 6], [46, 32, 14.5, -2.8, 1], [56, 30, 13.5, -6.4, 7],
+    [66, 36, 15.5, -10.2, 3], [76, 30, 12.8, -3.5, 8], [86, 38, 16.2, -8.1, 2],
+    [93, 32, 13.2, -5.0, 5], [49, 26, 11.8, -11.0, 6], [82, 28, 14.0, -1.0, 0]
+  ];
+  floatSpecs.forEach(([x, size, dur, delay, svgIdx]) => {
+    const el = document.createElement('span');
+    el.className = 'poke-sprite';
+    el.style.setProperty('--px', x + '%');
+    el.style.setProperty('--ps', size + 'px');
+    el.style.setProperty('--pd', dur + 's');
+    el.style.setProperty('--pdelay', delay + 's');
+    el.innerHTML = pokeSvgs[svgIdx % pokeSvgs.length];
+    pokeFloaters.append(el);
+  });
+}
+
+if (shinyField) {
+  const starSpots = [
+    [8, 16, 14, 3.6, -0.4], [24, 72, 12, 4.2, -1.8], [46, 14, 16, 3.8, -1.1],
+    [66, 22, 13, 4.5, -2.3], [88, 18, 15, 3.9, -0.7], [92, 62, 14, 4.1, -2.9],
+    [54, 82, 12, 4.6, -1.5], [14, 88, 15, 3.7, -2.1]
+  ];
+  starSpots.forEach(([x, y, size, dur, delay]) => {
+    const star = document.createElement('span');
+    star.className = 'shiny-star';
+    star.textContent = '✦';
+    star.style.setProperty('--sx', x + '%');
+    star.style.setProperty('--sy', y + '%');
+    star.style.setProperty('--ss', size + 'px');
+    star.style.setProperty('--sd', dur + 's');
+    star.style.setProperty('--sdelay', delay + 's');
+    shinyField.append(star);
+  });
+}
+
+function spawnShinyBurst(count = 12) {
+  if (!shinyBurst || reduce.matches) return;
+  const colors = ['#ffcb05', '#fff6b8', '#74e8ff', '#ff7aa2', '#ffffff'];
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+    const dist = 95 + Math.random() * 85;
+    const el = document.createElement('span');
+    el.className = 'burst-star';
+    el.textContent = i % 2 === 0 ? '✦' : '★';
+    el.style.setProperty('--bx', Math.round(Math.cos(angle) * dist) + 'px');
+    el.style.setProperty('--by', Math.round(Math.sin(angle) * dist) + 'px');
+    el.style.setProperty('--br', Math.round((Math.random() - 0.5) * 120) + 'deg');
+    el.style.setProperty('--bs', (14 + Math.round(Math.random() * 10)) + 'px');
+    el.style.setProperty('--bc', colors[i % colors.length]);
+    shinyBurst.append(el);
+    setTimeout(() => el.remove(), 960);
+  }
+}
+
+function toggleShinyHack() {
+  shinyActive = !shinyActive;
+  pokeSection?.classList.toggle('shiny-on', shinyActive);
+  shinyToggle?.setAttribute('aria-pressed', String(shinyActive));
+  if (shinyBtnLabel) shinyBtnLabel.textContent = shinyActive ? 'Hack Shiny ATIVADO' : 'Ativar Hack Shiny';
+  if (snorlaxPill) snorlaxPill.textContent = shinyActive ? '✨ SHINY HACK · 100%' : 'N° 0143 · SNORLAX RAIZ';
+  if (shinyStatus) {
+    shinyStatus.textContent = shinyActive
+      ? '✨ SHINY ENCONTRADO! Taxa oficial: 1/8.192 · Com hack do Lucas: 100%!'
+      : 'Chance oficial: 1 em 8.192 · Clique para ativar o hack lendário do Lucas!';
+  }
+  if (snorlaxCard && !reduce.matches) {
+    snorlaxCard.classList.remove('shiny-pop');
+    void snorlaxCard.offsetWidth;
+    snorlaxCard.classList.add('shiny-pop');
+    setTimeout(() => snorlaxCard.classList.remove('shiny-pop'), 540);
+  }
+  if (shinyActive) {
+    spawnShinyBurst(12);
+    launchConfetti(45);
+    chime([587.33, 739.99, 880, 1174.66, 1396.91], 'triangle');
+  } else {
+    chime([440, 349.23], 'sine');
+  }
+}
+
+if (shinyToggle) shinyToggle.onclick = toggleShinyHack;
+if (snorlaxCard) {
+  snorlaxCard.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || reduce.matches) return;
+    const rect = snorlaxCard.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    snorlaxCard.style.setProperty('--ry', ((px - 0.5) * 16).toFixed(2) + 'deg');
+    snorlaxCard.style.setProperty('--rx', ((0.5 - py) * 14).toFixed(2) + 'deg');
+    snorlaxCard.style.setProperty('--mx', Math.round(px * 100) + '%');
+    snorlaxCard.style.setProperty('--my', Math.round(py * 100) + '%');
+  });
+  snorlaxCard.addEventListener('pointerleave', () => {
+    snorlaxCard.style.setProperty('--rx', '0deg');
+    snorlaxCard.style.setProperty('--ry', '0deg');
+    snorlaxCard.style.setProperty('--mx', '50%');
+    snorlaxCard.style.setProperty('--my', '35%');
+  });
+  snorlaxCard.addEventListener('click', toggleShinyHack);
+  snorlaxCard.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleShinyHack();
+    }
+  });
+}
+
+/* ===== 09 · DESCUBRA SEU FUTURO (ORÁCULO MISTERIOSO) ===== */
+const futureSection = byId('futuro');
+const futureDust = byId('future-dust');
+const visionCards = [...document.querySelectorAll('.vision-card')];
+const revealAllBtn = byId('reveal-all-future');
+const revealAllLabel = byId('reveal-all-label');
+const oracleDrawBtn = byId('oracle-draw');
+const resealBtn = byId('reseal-future');
+const futureCounter = byId('future-counter');
+const prophecyLine = byId('prophecy-line');
+let futureTimers = [];
+
+if (futureDust) {
+  const moteColors = ['#e8c56b', '#c79cff', '#fff2c4', '#9e72ff'];
+  const moteSpecs = [
+    [6, 3.5, 11, -1.2], [14, 4.5, 13.5, -5.8], [23, 3, 10.5, -3.4], [32, 4, 14, -8.1],
+    [44, 3.5, 12, -2.5], [53, 5, 15, -6.9], [64, 3.5, 11.5, -9.4], [73, 4.5, 13, -4.0],
+    [82, 3, 10.8, -7.2], [91, 4, 12.6, -1.8], [38, 3, 13.2, -10.5], [68, 4, 11.8, -0.6]
+  ];
+  moteSpecs.forEach(([x, size, dur, delay], i) => {
+    const m = document.createElement('span');
+    m.className = 'oracle-mote';
+    m.style.setProperty('--mx', x + '%');
+    m.style.setProperty('--ms', size + 'px');
+    m.style.setProperty('--md', dur + 's');
+    m.style.setProperty('--mdelay', delay + 's');
+    m.style.setProperty('--mc', moteColors[i % moteColors.length]);
+    futureDust.append(m);
+  });
+}
+
+function updateFutureProgress(celebrate = false) {
+  const revealed = visionCards.filter(c => c.classList.contains('revealed')).length;
+  const total = visionCards.length;
+  const allDone = revealed === total;
+
+  futureSection?.classList.toggle('all-revealed', allDone);
+  if (resealBtn) resealBtn.hidden = revealed === 0;
+  if (revealAllLabel) revealAllLabel.textContent = allDone ? 'Futuro Revelado ✦' : 'Revelar o Futuro';
+
+  if (futureCounter) {
+    futureCounter.textContent = allDone
+      ? '✦ TODAS AS 7 VISÕES REVELADAS · Clique em qualquer foto para abrir em tela cheia'
+      : revealed + ' de ' + total + ' visões reveladas · Toque em uma carta selada para dissipar a névoa';
+  }
+  if (prophecyLine) {
+    prophecyLine.textContent = allDone
+      ? '“Profecia completa: três grandes empresários, o mundo inteiro na palma da mão — e a mesma amizade dos 17 anos. Fechado?”'
+      : '“O futuro ainda está envolto em névoa… revele todas as 7 visões para desbloquear a profecia completa.”';
+  }
+  if (allDone && celebrate) {
+    launchConfetti(110);
+    chime([261.63, 329.63, 392, 523.25, 659.25], 'sine');
+  }
+}
+
+function revealVision(card, { silent = false, celebrateIfLast = true } = {}) {
+  if (!card || card.classList.contains('revealed')) return false;
+  card.classList.remove('sealed');
+  card.classList.add('revealed', 'just-revealed');
+  setTimeout(() => card.classList.remove('just-revealed'), 860);
+  if (!silent) {
+    const idx = Number(card.dataset.vision || 0);
+    chime([293.66 + idx * 36, 440 + idx * 45], 'sine');
+  }
+  updateFutureProgress(celebrateIfLast);
+  return true;
+}
+
+visionCards.forEach(card => {
+  card.onclick = () => {
+    const idx = Number(card.dataset.vision || 0);
+    if (card.classList.contains('sealed')) {
+      revealVision(card);
+    } else {
+      openAlbum('futuro', idx);
+    }
+  };
+});
+
+if (revealAllBtn) {
+  revealAllBtn.onclick = () => {
+    futureTimers.forEach(clearTimeout);
+    futureTimers = [];
+    const sealed = visionCards.filter(c => c.classList.contains('sealed'));
+    if (sealed.length === 0) {
+      openAlbum('futuro', 0);
+      return;
+    }
+    chime([220, 277.18, 329.63, 440], 'sine');
+    sealed.forEach((card, i) => {
+      const t = setTimeout(() => {
+        revealVision(card, { silent: true, celebrateIfLast: i === sealed.length - 1 });
+      }, reduce.matches ? 0 : i * 140);
+      futureTimers.push(t);
+    });
+  };
+}
+
+if (oracleDrawBtn) {
+  oracleDrawBtn.onclick = () => {
+    const sealed = visionCards.filter(c => c.classList.contains('sealed'));
+    const pool = sealed.length > 0 ? sealed : visionCards;
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    visionCards.forEach(c => c.classList.remove('oracle-focus'));
+    picked.classList.add('oracle-focus');
+    picked.scrollIntoView({ behavior: reduce.matches ? 'instant' : 'smooth', block: 'center' });
+    setTimeout(() => picked.classList.remove('oracle-focus'), 1500);
+    if (picked.classList.contains('sealed')) {
+      revealVision(picked);
+    } else {
+      openAlbum('futuro', Number(picked.dataset.vision || 0));
+    }
+  };
+}
+
+if (resealBtn) {
+  resealBtn.onclick = () => {
+    futureTimers.forEach(clearTimeout);
+    futureTimers = [];
+    visionCards.forEach(c => {
+      c.classList.remove('revealed', 'just-revealed', 'oracle-focus');
+      c.classList.add('sealed');
+    });
+    updateFutureProgress(false);
+    chime([329.63, 246.94], 'sine');
+  };
+}
